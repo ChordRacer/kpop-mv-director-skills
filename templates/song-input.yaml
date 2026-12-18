@@ -1,0 +1,275 @@
+# ==============================================================================
+# K-POP MV Director Skills - Song & Multimodal Reference Input Template (v0.2)
+# Target Engine: Seedance 2.5 (4-30s multi-shot per generation, per-request limit
+#                30 images / 10 videos / 10 audio)
+# Fallback: Veo, Kling, Higgsfield (auto-split into short self-contained clips)
+#
+# HOW THIS FILE IS MERGED (see skills/03-prompt-builder/SKILL.md §2):
+#   1. presets/<concept_preset>.json   -> defaults for the whole look
+#   2. look_overrides (below)          -> replaces preset values field by field
+#   3. timeline[] block fields         -> override both for that block only
+# Validate before generating:  python tools/validate.py templates/song-input.yaml
+# ==============================================================================
+
+schema_version: "0.2"
+
+track_info:
+  title: "CHROME PULSE"                  # Song title (never printed into prompts: it can render as on-screen text)
+  artist_type: "Group"                   # Solo | Duo | Group | Band
+  gender: "Female"                       # Female | Male | Co-ed  (wardrobe & choreo weight only, NOT framing)
+  member_count: 4                        # 1 = solo, 2 = duo, 3+ = group. One character reference per member.
+                                         # Seedance keeps 1-5 faces stable per block; with 6+, set focus_members
+                                         # in each block (only they get close-ups, the rest dance in the background)
+  backup_dancers: 0                      # Needed when Solo/Duo blocks use [GROUP DANCE]
+  vocal_language: "ko-en"                # ko | ko-en | en | ja
+  genre:
+    primary: "SMP / Hyperpop"            # SMP / Hyperpop | Dream Pop / Shoegaze | UK Garage / Jersey Club | Hip-Hop / Trap | Pop Rock / Band | R&B / Ballad | Modern Gugak / Fusion
+    sub_tags: ["Dark Synth", "Industrial", "High-Energy"]
+  bpm: 128                               # Drives shot lengths: 1 bar (4/4) = 240 / bpm seconds
+  time_signature: "4/4"
+  duration: "03:05"                      # Full track length (MM:SS)
+  concept_preset: "metallic-cyber"       # metallic-cyber | y2k-analog | oriental-modern | dreamcore-surreal
+  target_model: "seedance-2.5"           # seedance-2.5 | veo | kling | higgsfield
+  story_synopsis: |                      # [Optional] Unifies all [STORY] inserts. Write it in physical terms.
+    Four performers break out of a flooded concrete surveillance hangar,
+    reclaim a stolen signal, and switch the whole city's lights back on.
+
+# ==============================================================================
+# PRODUCTION & DELIVERY (project-level; these are NOT look settings)
+# ==============================================================================
+production_specs:
+  budget_tier: "Ultra-High-Budget Blockbuster ($5M+ Practical Production)"
+  delivery_aspect_ratio: "2.39:1"        # 2.39:1 | 16:9 | 4:3 | 9:16  (final edit)
+  generation_aspect_ratio: "21:9"        # Nearest ratio the engine accepts; crop to delivery in post
+  generation_resolution: "1080p"         # 480p | 720p | 1080p  (Seedance 2.5 output options)
+  delivery_resolution: "4K"              # Reached by upscaling in post, not by prompting
+  frame_rate: "24fps"                    # Output cadence. Slow motion is DESCRIBED visually, never as "120fps"
+  handles_sec: 0.5                       # Extra head/tail per block for intercutting with live-action
+  audio_policy: "guide_only"             # guide_only = generated audio is a sync guide; replace with master in the edit
+  image_model: "soul_cinematic"          # Still images (look tests, character sheets, keyframes):
+                                         #   soul_cinematic  - strongest native film texture
+                                         #   nano_banana_3   - most consistent members, poses and anatomy
+                                         #   gpt_image_2_6   - selectable; strict safety filter on low angles
+                                         # Leave it to the preset's image_generation.recommended_model if unsure.
+  image_resolution: "2k"                 # 1k | 2k | 4k
+
+# ==============================================================================
+# LOOK OVERRIDES (optional). Same keys as the preset JSON.
+# Leave empty to inherit everything from the preset. Only list what you change.
+# ==============================================================================
+look_overrides: {}
+  # Example:
+  # generation_rhythm:                   # Cut count for the whole song (inserts included)
+  #   shots_per_24s: "6-8"
+  #   min_shot_sec: 2
+  # camera_package:
+  #   filtration: "1/8 Black Pro-Mist, subtle horizontal cyan anamorphic flare"
+  # practical_sfx:
+  #   - "rain falling from above, backlit by HMI"
+
+# ==============================================================================
+# MULTIMODAL REFERENCES
+# Limits apply PER GENERATION REQUEST (per block), not per project:
+#   Seedance 2.5: 30 images / 10 videos / 10 audio.
+# Seedance numbers assets by upload order (Image 1, Video 1, Audio 1). The builder
+# converts these @ids into an upload manifest + binding sentences for every block.
+# ==============================================================================
+references:
+  images:
+    characters:                          # Identity locks. Best stability with 1-5 per block.
+      - id: "@member_1"
+        gender: "Female"
+        role: "Center / Main Vocal"
+        likeness: "original_character"   # original_character | consented_performer  (never an unconsented real person)
+        files: ["refs/img/m1_front.png", "refs/img/m1_side.png"]
+        notes: "19-year-old Korean idol, striking idol visual, very fair porcelain skin, 172 cm, slender long-legged model figure, sharp jawline, silver ear cuffs, sleek wet black hair"
+      - id: "@member_2"
+        gender: "Female"
+        role: "Main Dancer"
+        likeness: "original_character"
+        files: ["refs/img/m2_front.png", "refs/img/m2_closeup.png"]
+        notes: "19-year-old Korean idol, striking idol visual, very fair porcelain skin, 171 cm, slender long-legged model figure, platinum bob cut, smoky eye makeup"
+      - id: "@member_3"
+        gender: "Female"
+        role: "Main Rapper"
+        likeness: "original_character"
+        files: ["refs/img/m3_front.png"]
+        notes: "19-year-old Korean idol, striking idol visual, very fair porcelain skin, 173 cm, slender long-legged model figure, high ponytail, dark metallic lip accent"
+      - id: "@member_4"
+        gender: "Female"
+        role: "Visual / Sub Vocal"
+        likeness: "original_character"
+        files: ["refs/img/m4_front.png"]
+        notes: "19-year-old Korean idol, striking idol visual, very fair porcelain skin, 170 cm, slender long-legged model figure, long dark wavy hair, scratched tinted acrylic visor pushed up on top of her head"
+
+    outfits:
+      - id: "@outfit_main"                 # White patent stage styling (examples/look-tests metallic-cyber 01)
+        files: ["refs/img/outfit_white_patent.png"]
+        notes: "Glossy white patent leather cropped jackets with structured shoulders or cropped tops, short pants or pleated mini skirts, white knee-high and thigh-high boots, custom chrome-plated buckles and studs; creases at the elbows, water droplets on the leather"
+      - id: "@outfit_tactical"             # Alternative: tactical variant
+        files: ["refs/img/outfit_tactical_black.png"]
+        notes: "Weathered black tactical streetwear with brushed aluminum armor plates, visible rivets and nylon straps"
+      - id: "@outfit_story"
+        files: ["refs/img/outfit_monochrome_suit.png"]
+        notes: "Tailored matte black wool suit with natural fabric creases"
+
+    sets_and_locations:
+      - id: "@set_flooded_hangar"
+        files: ["refs/img/set_flooded_hangar.png"]
+        notes: "Flooded brutalist concrete hangar in near darkness; columns, beams and trusses traced by thin linear white light strips; narrow overhead HMI beams through haze and rain bars; black water mirrors every light line"
+      - id: "@set_metal_corridor"
+        files: ["refs/img/set_chrome_corridor.png"]
+        notes: "Scuffed industrial steel corridor with flickering fluorescent tubes"
+      - id: "@set_led_stage"
+        files: ["refs/img/set_main_led_stage.png"]
+        notes: "Steel truss stage outlined in thin white light, a high-contrast LED wall showing abstract white and icy blue light lines, practical fountain pyro"
+        spatial_relation: "Stands at the far end of @set_flooded_hangar"   # Prevents the engine from blending two sets into one hybrid
+
+    props_and_vfx:
+      - id: "@prop_mirror"
+        files: ["refs/img/prop_shattered_mirror.png"]
+        notes: "Cracked antique silver-framed mirror with water droplets"
+      - id: "@vfx_sparks_rain"
+        files: ["refs/img/vfx_sparks_rain.png"]
+        notes: "Sparks spraying in from one side and heavy rain streaking through hard backlight"
+
+  videos:
+    choreography:
+      - id: "@choreo_chorus"
+        file: "refs/vid/chorus_formation_guide.mp4"
+        use: "choreography_only"         # choreography_only | camera_only | motion_and_subject
+        notes: "Synchronized four-member chorus choreography in shallow water, 128 BPM"
+      - id: "@choreo_killing_part"
+        file: "refs/vid/center_hand_snap.mp4"
+        use: "choreography_only"
+        notes: "Signature hand-snap gesture for the chorus drop"
+    camera_motion:
+      - id: "@cam_bolt_snap"
+        file: "refs/vid/bolt_robot_arm_snap.mp4"
+        use: "camera_only"
+        notes: "Robotic-arm whip-pan with a sudden dead stop"
+      - id: "@cam_fpv_dive"
+        file: "refs/vid/fpv_drone_dive.mp4"
+        use: "camera_only"
+        notes: "FPV drone diving through overhead steel trusses"
+
+  audio:                                 # One stem per block, length matching the block
+    - id: "@audio_intro"
+      file: "refs/audio/01_intro_0000_0012.wav"
+      duration_sec: 12
+    - id: "@audio_verse1"
+      file: "refs/audio/02_verse1_0012_0036.wav"
+      duration_sec: 24
+    - id: "@audio_chorus1"
+      file: "refs/audio/03_chorus1_0036_0100.wav"
+      duration_sec: 24
+
+# ==============================================================================
+# TIMELINE & LYRICS  (one block = one generation, 4-30s)
+# Lyric line syntax:   [MM:SS] lyric text [TAG] (@ref, @ref)
+#   - Timestamps are ABSOLUTE song time. The builder converts them to block time.
+#   - Refs in parentheses must also appear in the block's active_refs.
+#   - Lip-sync is opt-in and close-up only: only [LIP-SYNC] / [RAP] lines (and a sung killing part)
+#     are lip-synced, and only in close-ups of the singer. Wide shots and every other shot play over
+#     the vocal without singing, as in most real MVs.
+#     Name the singer in parentheses: (@member_1), or (@all) for close-ups of each member in turn.
+#     A lip-sync line lasts until the next line; add a line to end it earlier.
+#   - Shots cut hard on the beat, with inserts (symbolic props, situations, other members' close-ups)
+#     between performance shots. Add your own insert ideas per block in `inserts`.
+#     One-takes only when a block sets long_take: true.
+# Tags:
+#   [LIP-SYNC]          The named singer lip-syncs, in close-ups only (cut in between wide dance shots)
+#   [RAP]               Fast vocal: moving MCU, never ECU
+#   [GROUP DANCE]       Full-body formation (A-Roll); no singing unless also [LIP-SYNC]
+#   [KILLING PART]      Signature gesture, treated per preset (killing_part_treatment)
+#   [BEAT DROP]         Hit on the beat, treated per preset (beat_drop_treatment)
+#   [STORY]             Narrative insert tied to story_synopsis (C-Roll)
+#   [BAND PERFORMANCE]  Instrument playing; avoid close-ups of fingers on strings/keys
+#   [INSTRUMENTAL]      No vocals in this span; mouths closed
+# Rig IDs: bolt_cinebot | technocrane | fpv_drone | steadicam | gimbal | handheld |
+#          dolly | overhead_crane | tracking_vehicle | static
+#   primary = most of the block, secondary = supporting shots, accent = once per block
+# ==============================================================================
+timeline:
+  - block_id: "BLK_01"
+    time: "00:00 - 00:12"
+    section: "Intro"
+    energy: "low_to_build"               # low | low_to_build | medium | rising | peak | release
+    audio_ref: "@audio_intro"
+    transition_out: "hard_cut_on_beat"   # hard_cut_on_beat | whip_pan | match_cut | dissolve | flash_white | hard_blackout
+    camera_rig:
+      primary:   { rig: "technocrane", move: "high-to-low descent reveal" }
+      secondary: { rig: "handheld",    move: "tight close-up micro-shake" }
+    lens_choice: "35mm anamorphic (wide) -> 75mm anamorphic (extreme close-up)"
+    active_refs:
+      - "@member_1"
+      - "@member_2"
+      - "@member_3"
+      - "@member_4"
+      - "@outfit_main"
+      - "@set_flooded_hangar"
+      - "@vfx_sparks_rain"
+    lyrics: |
+      [00:00] (Deep sub-bass drone and metallic synth pulse) [INSTRUMENTAL]
+    director_note: "Open on raindrops hitting flooded concrete in extreme close-up, crane down to reveal the four members in silhouette, end with a fast push-in on @member_1."
+
+  - block_id: "BLK_02"
+    time: "00:12 - 00:36"
+    section: "Verse 1"
+    energy: "rising"
+    audio_ref: "@audio_verse1"
+    transition_out: "flash_white"
+    camera_rig:
+      primary:   { rig: "steadicam", move: "backward tracking down the corridor" }
+      secondary: { rig: "handheld",  move: "raw close mirror insert" }
+    lens_choice: "50mm anamorphic (medium close-up)"
+    active_refs:
+      - "@member_1"
+      - "@member_2"
+      - "@outfit_story"
+      - "@set_metal_corridor"
+      - "@prop_mirror"
+    lyrics: |
+      [00:12] 차가운 철벽 너머 시그널이 울려 [LIP-SYNC] (@member_1)
+      [00:17] 거울 속의 낯선 나를 깨워 [STORY] (@prop_mirror)
+      [00:22] 어둠을 가르는 차가운 주파수 [LIP-SYNC] (@member_2)
+      [00:32] 심장 박동에 맞춰 주파수를 높여 [BEAT DROP]
+    director_note: "Intercut steadicam backtracking lip-sync in @set_metal_corridor with a raw handheld mirror insert. End with a crash zoom into a blown-out white HMI flash."
+
+  - block_id: "BLK_03"
+    time: "00:36 - 01:00"
+    section: "Chorus 1"
+    energy: "peak"
+    audio_ref: "@audio_chorus1"
+    transition_out: "hard_blackout"
+    camera_rig:
+      primary:   { rig: "technocrane",  move: "low sweeping arc over the water" }
+      secondary: { rig: "bolt_cinebot", move: "whip-pan snap stop on the eyes" }
+      accent:    { rig: "fpv_drone",    move: "dive through overhead trusses" }
+    lens_choice: "75mm anamorphic (killing part) -> 35mm anamorphic (wide group)"
+    focus_members: ["@member_1"]          # Featured member(s). With more than 5 members active, the only faces that get close-ups (max 5)
+    active_refs:
+      - "@member_1"
+      - "@member_2"
+      - "@member_3"
+      - "@member_4"
+      - "@outfit_main"
+      - "@set_flooded_hangar"
+      - "@set_led_stage"
+      - "@vfx_sparks_rain"
+      - "@choreo_chorus"
+      - "@choreo_killing_part"
+      - "@cam_bolt_snap"
+      - "@cam_fpv_dive"
+    inserts:                             # [Optional] Your own insert ideas; the preset's insert_ideas fill the rest
+      - "Member 3's eyes snapping open to the lens, wet lashes"
+      - "a boot heel slamming into the flooded floor, water bursting upward"
+    long_take: false                     # true = allow one continuous take longer than 2 bars
+    # generation_rhythm: { shots: "8", min_shot_sec: 1.5 }   # [Optional] This block's cut count and shortest shot
+    # Exact cut lengths or order? Write them in director_note ("0-4s wide, 4-5s insert"); the builder follows them first.
+    lyrics: |
+      [00:36] Shatter the chrome, 한계를 부숴 [KILLING PART] (@member_1, @choreo_killing_part, @cam_bolt_snap)
+      [00:41] 빛보다 빠르게 번져가는 Pulse [GROUP DANCE] [LIP-SYNC] (@member_4, @choreo_chorus, @cam_fpv_dive)
+      [00:46] (Pulse, pulse, pulse) [GROUP DANCE] (@choreo_chorus)
+      [00:53] We own the night, 멈추지 마 [GROUP DANCE] [LIP-SYNC] (@member_1)
+    director_note: "Killing part: @member_1 sings the line in real time, then the robotic arm whips in and the hand snap plays in slow motion with sparks bursting through the rain. FPV dive into the full group dance, crane wide with the LED stage at the far end, hard blackout at 01:00."

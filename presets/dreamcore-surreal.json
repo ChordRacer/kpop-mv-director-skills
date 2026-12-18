@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.2",
+  "preset_id": "dreamcore-surreal",
+  "display_name": "Dreamcore (드림코어 / Real-Location Liminal)",
+  "budget_tier": "High-Budget Arthouse Cinema Production",
+  "recommended_genres": [
+    "Dream Pop / Shoegaze",
+    "R&B / Ballad"
+  ],
+  "recommended_sub_tags": [
+    "Dreamcore",
+    "Ambient",
+    "Liminal"
+  ],
+  "framing": {
+    "aspect_ratio": "16:9",
+    "generation_aspect_ratio": "16:9",
+    "frame_rate": "24fps"
+  },
+  "camera_package": {
+    "body": "ARRI Alexa Mini LF",
+    "lens_set": "Vintage Canon K35 primes (35mm, 50mm)",
+    "aperture_style": "T1.4-T2.0, thin focus plane, soft natural background falloff",
+    "filtration": "1/2 Black Pro-Mist, natural highlight halation"
+  },
+  "recommended_rigs": [
+    "steadicam",
+    "dolly",
+    "overhead_crane"
+  ],
+  "lighting_and_color": {
+    "setup": "Soft overcast daylight through a grimy glass ceiling as a gentle three-quarter key on the performers' faces, cool bounce off wet tiles as fill, faint backlight as rim",
+    "color_words": "faded lavender, pale aqua, dusty pink, soft grey-blue, warm ivory, natural skin tones",
+    "palette_hex": [
+      "#E6E6FA",
+      "#C8E7ED",
+      "#F3D1DC",
+      "#8EA8C3",
+      "#FAF9F6"
+    ]
+  },
+  "practical_sfx": [
+    "steam hanging low over the water",
+    "slow ripples in knee-deep pool water",
+    "a few real antique mirrors hung on thin wires, kept static"
+  ],
+  "max_sfx_per_shot": 2,
+  "live_action_matching": {
+    "skin_texture": "Light natural makeup with real skin texture, visible pores at close range, damp hair strands, a quiet melancholic expression",
+    "set_and_props": "A real abandoned 1980s municipal indoor swimming pool in Seoul: grout lines, mineral stains and water lines on chipped pastel tiles, rusted ladder rails, practical fluorescent fixtures, puddles with floating debris; raw ivory linen and tulle dress whose wet, heavy hem clings to the legs",
+    "optical_authenticity": "Camera-original 35mm film footage, organic grain, natural halation, real water refraction"
+  },
+  "literalize": {
+    "surreal": "quietly strange",
+    "dreamy": "soft and hazy",
+    "ethereal": "softly diffused",
+    "liminal": "empty and abandoned",
+    "floating": "slowly drifting",
+    "otherworldly": "unfamiliar",
+    "dreamcore": "",
+    "fantasy": ""
+  },
+  "avoid_in_prompt": [
+    "surreal",
+    "ethereal",
+    "fantasy",
+    "fairytale",
+    "otherworldly",
+    "backrooms",
+    "poolrooms",
+    "render",
+    "CGI",
+    "dreamcore",
+    "magical",
+    "film burn",
+    "light leak",
+    "film frame",
+    "letterbox",
+    "black bars"
+  ],
+  "strict_negatives": [
+    "subtitles, on-screen text, watermark, logos",
+    "plastic or waxy CG skin, airbrushed doll face",
+    "illustration, animation, painterly look, clean computer-generated tile rooms",
+    "extra people, duplicated performers, morphing faces or hands",
+    "visible camera equipment, crew or tools"
+  ],
+  "editing_rhythm": "EDIT ONLY (not a generation instruction): unhurried 3-5s takes, gentle match cuts and soft dissolves",
+  "generation_rhythm": {
+    "shots_per_24s": "5-8",
+    "min_shot_sec": 1.5
+  },
+  "insert_ideas": [
+    "an antique mirror slowly turning to reveal a member's face",
+    "fingertips breaking the still pool surface",
+    "a ripple of light crawling over chipped pastel tiles",
+    "a member floating on her back, eyes closed, then opening",
+    "a pastel ribbon drifting underwater",
+    "steam curling past a member's cheek"
+  ],
+  "killing_part_treatment": {
+    "rig": "dolly",
+    "description": "A slow push-in that almost freezes on the gesture while the highlights bloom softly, then movement gently resumes",
+    "speed_ramp": true
+  },
+  "beat_drop_treatment": "The skylight swells brighter on the beat while the camera settles completely still",
+  "look_lock": "16:9 camera-original 35mm film footage from an arthouse K-pop music video shoot. Soft overcast skylight as a gentle three-quarter key on faces, cool tile bounce as fill. Vintage soft prime lenses with a 1/2 Black Pro-Mist filter, natural highlight halation, thin focus plane. Washed pastel grade with natural skin tones, organic film grain, slow unhurried camera drift, gentle slow motion. Light natural makeup with real skin texture, damp hair strands, worn real-world surfaces.",
+  "default_set": "a real abandoned 1980s municipal indoor swimming pool with chipped pastel tiles and a grimy glass ceiling",
+  "image_generation": {
+    "recommended_model": "soul_cinematic",
+    "notes": {
+      "soul_cinematic": "Recommended for this preset's look tests. Carries film texture natively; keep grain words short. Check that every member is present and that poses read clearly.",
+      "nano_banana_3": "Best for keeping members and poses consistent across many images. It renders cleaner by default, so state texture, grain and lens softness explicitly and early in the prompt; use thinking_level high and spell out the pose with 'natural dance anatomy'.",
+      "gpt_image_2_6": "Selectable but not used for the examples. Keep the camera at hip height or higher with short hemlines; low angles are refused by its safety filter."
+    },
+    "example_prompt": "Medium-wide shot at chest height from the edge of a real abandoned 1980s municipal indoor swimming pool: four Korean women in their early twenties with fair skin and slender, long-limbed model figures standing knee-deep in still water, the one in front turned three-quarters toward camera with a quiet melancholic expression. Raw ivory linen and tulle dresses, wet heavy hems clinging to their legs. Chipped faded pastel cyan and pink tiles with grout lines, mineral stains and water lines, rusted ladder rails, two antique mirrors hanging motionless on thin steel wires. Soft overcast daylight falls through a grimy glass ceiling; low steam hangs over the water; gentle backlight. Light natural makeup with real skin texture, damp hair strands. Palette of 60% pale aqua and soft grey-blue, 30% warm ivory, 10% dusty pink. Vintage soft prime lens, thin focus plane, natural highlight halation, organic 35mm film grain. Cinematic film still from an arthouse K-pop music video, rule of thirds."
+  }
+}

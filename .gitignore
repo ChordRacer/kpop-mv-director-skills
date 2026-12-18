@@ -1,0 +1,39 @@
+# Reference media: keep it local (size limits, copyright, likeness)
+refs/**
+!refs/README.md
+
+# Generated outputs
+outputs/
+renders/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.aif
+*.aiff
+
+# Secrets: never commit API keys
+.env
+.env.*
+*.key
+secrets.*
+
+# Internal working files
+CLAUDE_REVIEW_PROMPT.md
+*.local.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Full-size originals of example images (compressed JPGs in examples/look-tests/images are committed)
+examples/look-tests/originals/

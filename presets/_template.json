@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.2",
+  "preset_id": "your-preset-id",
+  "display_name": "Your Preset Name (한국어 이름 / One-line concept)",
+  "budget_tier": "High-Budget Location Cinema Production",
+  "recommended_genres": [
+    "R&B / Ballad"
+  ],
+  "recommended_sub_tags": [
+    "Mood keyword"
+  ],
+  "framing": {
+    "aspect_ratio": "16:9",
+    "generation_aspect_ratio": "16:9",
+    "frame_rate": "24fps"
+  },
+  "camera_package": {
+    "body": "Camera body",
+    "lens_set": "Lens set (focal lengths)",
+    "aperture_style": "Aperture and depth-of-field behavior",
+    "filtration": "Filters and their visible effect"
+  },
+  "recommended_rigs": [
+    "steadicam"
+  ],
+  "lighting_and_color": {
+    "setup": "Key light source, direction, quality. Name REAL fixtures. Performers' faces need a front or three-quarter key; use backlight only as rim.",
+    "color_words": "Describe the grade in color words. Engines ignore hex codes.",
+    "palette_hex": [
+      "#000000"
+    ]
+  },
+  "practical_sfx": [
+    "Each effect as it looks and where it comes from, e.g. 'rain falling from above, backlit'. Never name a machine or tool (engines draw it into the shot); set pieces meant to be seen, like fire braziers, are fine"
+  ],
+  "max_sfx_per_shot": 2,
+  "live_action_matching": {
+    "skin_texture": "Makeup level + real skin texture underneath. Avoid exaggerated blemishes.",
+    "set_and_props": "A REAL, specific location or practical set build, with wear and dirt.",
+    "optical_authenticity": "Camera-original footage, grain, motion blur. Never the word 'still'."
+  },
+  "literalize": {
+    "abstract-word": "physical replacement phrase (empty string = drop the word)"
+  },
+  "avoid_in_prompt": [
+    "Words that pull this concept toward CG for THIS preset",
+    "film burn",
+    "light leak",
+    "film frame",
+    "letterbox",
+    "black bars"
+  ],
+  "strict_negatives": [
+    "subtitles, on-screen text, watermark, logos",
+    "plastic or waxy CG skin, airbrushed doll face",
+    "illustration, animation look",
+    "extra people, duplicated members, morphing faces or hands",
+    "visible camera equipment, crew or tools"
+  ],
+  "editing_rhythm": "EDIT ONLY (not a generation instruction): describe the cut rhythm for the editor",
+  "generation_rhythm": {
+    "shots_per_24s": "7-10",
+    "min_shot_sec": 1.5
+  },
+  "insert_ideas": [
+    "Short concept inserts in physical terms: symbolic props, small situations, details of wardrobe or set (e.g. 'a boot heel slamming into a puddle')"
+  ],
+  "killing_part_treatment": {
+    "rig": "dolly",
+    "description": "What the camera and gesture do on the killing part, in visible terms",
+    "speed_ramp": false
+  },
+  "beat_drop_treatment": "What visibly happens on the beat drop",
+  "look_lock": "Optics, texture and grade ONLY. No location here: locations come from @set refs or default_set. Include a front or three-quarter key light on faces; backlight only as rim.",
+  "default_set": "Used only when a block has no @set reference",
+  "image_generation": {
+    "recommended_model": "nano_banana_3",
+    "notes": {
+      "nano_banana_3": "How to prompt this preset on Nano Banana 3",
+      "soul_cinematic": "How to prompt this preset on Soul Cinema",
+      "gpt_image_2_6": "How to prompt this preset on GPT Image 2.6"
+    },
+    "example_prompt": "The exact single-pass prompt behind the preset's example image"
+  }
+}

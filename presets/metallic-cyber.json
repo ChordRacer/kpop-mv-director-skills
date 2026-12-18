@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.2",
+  "preset_id": "metallic-cyber",
+  "display_name": "Metallic Cyber (쇠맛 / Blockbuster Industrial)",
+  "budget_tier": "Ultra-High-Budget Blockbuster ($5M+ Practical Production)",
+  "recommended_genres": [
+    "SMP / Hyperpop",
+    "Hip-Hop / Trap"
+  ],
+  "recommended_sub_tags": [
+    "Dark Synth",
+    "Industrial",
+    "High-Energy"
+  ],
+  "framing": {
+    "aspect_ratio": "2.39:1",
+    "generation_aspect_ratio": "21:9",
+    "frame_rate": "24fps"
+  },
+  "camera_package": {
+    "body": "ARRI Alexa 65 / Alexa 35",
+    "lens_set": "Panavision C-Series Anamorphic (35mm, 50mm, 75mm)",
+    "aperture_style": "Wide open T2.0, shallow depth of field, vertical oval bokeh",
+    "filtration": "1/4 Black Pro-Mist, subtle horizontal cyan anamorphic flare"
+  },
+  "recommended_rigs": [
+    "bolt_cinebot",
+    "technocrane",
+    "fpv_drone"
+  ],
+  "lighting_and_color": {
+    "setup": "Overhead HMI arrays cut hard backlight through haze as rim and atmosphere; a large diffused key near camera keeps the performers' faces readable; hard silver rim light, deep blacks",
+    "color_words": "inky blue-black shadows, steel-blue midtones, icy cyan highlights, warm natural skin tones",
+    "palette_hex": [
+      "#0A0D14",
+      "#1C2E4A",
+      "#7DF9FF",
+      "#D9E2EC",
+      "#FFFFFF"
+    ]
+  },
+  "practical_sfx": [
+    "rain falling from above, backlit by the HMI beams",
+    "a shower of hot orange sparks spraying in from one side of the picture",
+    "haze drifting through the light beams",
+    "shallow standing water on the concrete floor"
+  ],
+  "max_sfx_per_shot": 2,
+  "live_action_matching": {
+    "skin_texture": "Professional stage makeup with real skin texture visible underneath, natural pores at close range, rain-wet hair strands clinging to skin, warm skin tones preserved under cool light",
+    "set_and_props": "Practical industrial set build: weathered scuffed concrete, brushed steel with fingerprints and water spots. Stage wardrobe built for readable choreography lines (cropped jackets with structured shoulders or cropped tops, short pants or mini skirts, long boots). Glossy materials such as white patent leather and chrome-plated hardware always carry physical evidence: creases at the joints, water droplets, scuffs, reflections of the set lights",
+    "optical_authenticity": "Camera-original cinema footage, fine film-like grain, natural motion blur, real water splash physics"
+  },
+  "literalize": {
+    "cyber-visor": "scratched tinted acrylic visor reflecting the lights",
+    "cyber-beings": "performers",
+    "cyberpunk": "industrial",
+    "cyber": "industrial",
+    "neon": "practical fluorescent tubes",
+    "hologram": "light projected onto haze",
+    "futuristic": "industrial"
+  },
+  "avoid_in_prompt": [
+    "CGI",
+    "render",
+    "sci-fi",
+    "futuristic",
+    "hologram",
+    "neon glow",
+    "cyberpunk",
+    "laser",
+    "energy beam",
+    "liquid metal",
+    "mirror-smooth chrome body",
+    "film burn",
+    "light leak",
+    "film frame",
+    "letterbox",
+    "black bars"
+  ],
+  "strict_negatives": [
+    "subtitles, on-screen text, watermark, logos",
+    "plastic or waxy CG skin, airbrushed doll face",
+    "illustration, animation, game-cinematic look",
+    "extra people, duplicated members, morphing faces or hands",
+    "visible camera equipment, crew or tools"
+  ],
+  "editing_rhythm": "EDIT ONLY (not a generation instruction): tighten to 1.0-1.5s cuts, whip-pans and crash zooms on beat drops, speed-ramp climaxes",
+  "generation_rhythm": {
+    "shots_per_24s": "9-12",
+    "min_shot_sec": 1
+  },
+  "insert_ideas": [
+    "a boot heel slamming into the flooded floor, water bursting upward",
+    "rain beading and running down a glossy white patent sleeve over a chrome buckle",
+    "a member's eyes snapping open to the lens, wet lashes, in extreme close-up",
+    "a hand closing into a fist, chrome rings catching a strip of light",
+    "a white light strip reflected in the black water, breaking apart in a ripple",
+    "a chrome chain belt swinging on the hip in a hard turn"
+  ],
+  "killing_part_treatment": {
+    "rig": "bolt_cinebot",
+    "description": "The camera whips sideways in a blur and stops dead on the performer's eyes; the gesture plays in slow motion, then snaps back to real speed",
+    "speed_ramp": true
+  },
+  "beat_drop_treatment": "A fast push-in that lands exactly on the beat as the overhead HMI arrays slam on at full power",
+  "look_lock": "21:9 widescreen camera-original cinema footage from a large-scale practical K-pop music video shoot. Anamorphic lenses wide open, shallow depth of field, vertical oval bokeh, subtle horizontal cyan flare. Low-key, high-contrast sets: the space falls to deep black and the architecture is drawn by light, with thin linear light strips tracing columns, beams and truss edges and narrow overhead HMI beams cutting hard backlight through haze, while a large diffused key near camera keeps faces readable; hard silver rim light, deep blacks, warm natural skin tones preserved under cool light. Professional stage makeup with real skin texture visible underneath, rain-wet hair strands, weathered physical surfaces. Fine film-like grain, natural motion blur.",
+  "default_set": "a flooded brutalist concrete hangar in near darkness, its columns, beams and trusses traced by thin linear white light strips, with overhead HMI beams cutting through falling rain",
+  "image_generation": {
+    "recommended_model": "soul_cinematic",
+    "notes": {
+      "soul_cinematic": "Recommended for this preset's look tests. Carries film texture natively; keep grain words short. Check that every member is present and that poses read clearly.",
+      "nano_banana_3": "Best for keeping members and poses consistent across many images. It renders cleaner by default, so state texture, grain and lens softness explicitly and early in the prompt; use thinking_level high and spell out the pose with 'natural dance anatomy'.",
+      "gpt_image_2_6": "Selectable but not used for the examples. Keep the camera at hip height or higher with short hemlines; low angles are refused by its safety filter."
+    },
+    "example_prompt": "Full-body wide shot at waist height, camera centered low over the water: four Korean women in their early twenties with fair skin and slender, long-limbed model figures hit a sharp synchronized pose in a diamond formation inside a flooded brutalist concrete hangar, standing in ankle-deep water. Coordinated stage outfits in glossy white patent leather: cropped jackets with strong structured shoulders or fitted cropped tops, paired with high-waisted short pants or pleated mini skirts in the same patent leather, and glossy white knee-high and thigh-high boots. Custom polished chrome-plated hardware, buckles, studs, zipper pulls and small shoulder plates, catches the light; real creases in the leather at the elbows and water droplets beading on the surface. Rain falls from overhead rain bars, backlit by hard HMI lights on steel trusses; haze drifts through the beams. Hard silver rim light on sleek wet hair; professional stage makeup with real skin texture. Palette of 60% inky blue-black, 30% steel blue, 10% bright white and icy cyan. Anamorphic lens, vertical oval bokeh, faint cyan flare, fine film grain. Cinematic film still from a large-scale K-pop music video set, rule of thirds."
+  }
+}

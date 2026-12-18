@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.2",
+  "preset_id": "oriental-modern",
+  "display_name": "Oriental Modern (한국적 미학 / Blockbuster Neo-Traditional)",
+  "budget_tier": "Ultra-High-Budget Blockbuster ($5M+ Practical Production)",
+  "recommended_genres": [
+    "Modern Gugak / Fusion",
+    "Hip-Hop / Trap"
+  ],
+  "recommended_sub_tags": [
+    "Conceptual Pop",
+    "Cinematic Trap"
+  ],
+  "framing": {
+    "aspect_ratio": "2.39:1",
+    "generation_aspect_ratio": "21:9",
+    "frame_rate": "24fps"
+  },
+  "camera_package": {
+    "body": "ARRI Alexa 35",
+    "lens_set": "Cooke Anamorphic/i SF (32mm, 50mm, 75mm)",
+    "aperture_style": "Wide open T2.0, creamy oval bokeh, classic filmic shadow roll-off",
+    "filtration": "1/4 Black Pro-Mist, warm amber halation around firelight"
+  },
+  "recommended_rigs": [
+    "technocrane",
+    "steadicam",
+    "bolt_cinebot"
+  ],
+  "lighting_and_color": {
+    "setup": "Practical fire braziers and hanji paper lanterns as key light against cool moonlight-blue fog, deep chiaroscuro",
+    "color_words": "deep indigo night, midnight blue, oxblood red, antique gold, warm parchment, natural skin tones",
+    "palette_hex": [
+      "#0B132B",
+      "#1C2541",
+      "#8B0000",
+      "#D4AF37",
+      "#F5E6CA"
+    ]
+  },
+  "practical_sfx": [
+    "steady rain falling over the stone courtyard",
+    "real fire braziers throwing drifting embers",
+    "low ground fog drifting under the hanok eaves"
+  ],
+  "max_sfx_per_shot": 2,
+  "live_action_matching": {
+    "skin_texture": "Polished stage makeup with real skin texture beneath, visible pores at close range, damp strands on forehead and neck, warm firelight on skin",
+    "set_and_props": "Practical hanok palace courtyard set: weathered damp flagstones, aged timber eaves, heavy raw-silk modern hanbok with real weave, metallic-thread embroidery and wet hems",
+    "optical_authenticity": "Camera-original cinema footage, natural sleeve motion blur during choreography, fine film-like grain, true firelight color temperature"
+  },
+  "literalize": {
+    "mystical": "candle-lit",
+    "magic": "",
+    "fantasy": "",
+    "spirit": "shadowed figure",
+    "dragon": "embroidered dragon motif on silk",
+    "glowing": "firelit"
+  },
+  "avoid_in_prompt": [
+    "fantasy",
+    "game art",
+    "wuxia",
+    "magic glow",
+    "CGI",
+    "render",
+    "mythical creature",
+    "aura",
+    "film burn",
+    "light leak",
+    "film frame",
+    "letterbox",
+    "black bars"
+  ],
+  "strict_negatives": [
+    "subtitles, on-screen text, watermark, logos",
+    "plastic or waxy CG skin, airbrushed doll face",
+    "illustration, animation, fantasy game art look",
+    "extra people, duplicated members, morphing faces or hands",
+    "visible camera equipment, crew or tools"
+  ],
+  "editing_rhythm": "EDIT ONLY (not a generation instruction): sweeping crane reveals against razor-sharp 1.5s sleeve and choreography match cuts",
+  "generation_rhythm": {
+    "shots_per_24s": "7-10",
+    "min_shot_sec": 1.5
+  },
+  "insert_ideas": [
+    "a glowing ember drifting past a member's eyes",
+    "a silk hanbok sleeve snapping through the rain",
+    "a braided norigae tassel swinging from a sash",
+    "rain dripping from the hanok eaves onto wet flagstones",
+    "a hand sliding a paper-latticed door open",
+    "a member's face turning to the lens in warm firelight"
+  ],
+  "killing_part_treatment": {
+    "rig": "bolt_cinebot",
+    "description": "A fast, precise camera move follows a swinging hanbok sleeve; the sleeve's arc slows to slow motion at its peak, then snaps back to real speed",
+    "speed_ramp": true
+  },
+  "beat_drop_treatment": "The braziers flare up on the beat as the camera snaps one step closer",
+  "look_lock": "21:9 widescreen camera-original cinema footage from a large-scale neo-traditional K-pop music video shoot. Anamorphic primes wide open, creamy oval bokeh, warm amber halation around firelight. Practical fire braziers and paper lanterns against cool moonlight-blue fog, deep chiaroscuro; warm firelight from a brazier near camera keeps faces readable, natural skin tones. Polished stage makeup with real skin texture beneath, damp hair strands, real silk weave. Fine film-like grain, natural motion blur.",
+  "default_set": "a rain-soaked hanok palace courtyard at night with weathered flagstones",
+  "image_generation": {
+    "recommended_model": "soul_cinematic",
+    "notes": {
+      "soul_cinematic": "Recommended for this preset's look tests. Carries film texture natively; keep grain words short. Check that every member is present and that poses read clearly.",
+      "nano_banana_3": "Best for keeping members and poses consistent across many images. It renders cleaner by default, so state texture, grain and lens softness explicitly and early in the prompt; use thinking_level high and spell out the pose with 'natural dance anatomy'.",
+      "gpt_image_2_6": "Selectable but not used for the examples. Keep the camera at hip height or higher with short hemlines; low angles are refused by its safety filter."
+    },
+    "example_prompt": "Wide shot at eye level across a rain-soaked hanok palace courtyard at night: four Korean women in their early twenties in a staggered line mid-choreography, wearing heavy raw-silk modern hanbok in oxblood and midnight blue with metallic-thread embroidery, wet hems swinging, one long sleeve caught mid-arc with natural motion blur. Real fire braziers on both sides throw warm amber key light and drifting embers; cool moonlight-blue fog lies low under the dark aged timber eaves; steady rain on weathered flagstones reflects the firelight. Polished stage makeup with real skin texture, damp strands on their foreheads, firelight on skin. Palette of 60% deep indigo night, 30% warm parchment and amber, 10% oxblood red and antique gold. Anamorphic lens, creamy oval bokeh, warm halation around the flames, fine film grain, deep chiaroscuro. Cinematic film still from a large-scale K-pop music video set, rule of thirds."
+  }
+}

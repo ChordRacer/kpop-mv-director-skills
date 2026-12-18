@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.2",
+  "preset_id": "y2k-analog",
+  "display_name": "Y2K Analog (Y2K / Super 8 Poolside, 80s Diffusion Glow)",
+  "budget_tier": "High-Budget Location Production",
+  "recommended_genres": [
+    "UK Garage / Jersey Club",
+    "R&B / Ballad"
+  ],
+  "recommended_sub_tags": [
+    "Teen Pop",
+    "Y2K R&B",
+    "Summer"
+  ],
+  "framing": {
+    "aspect_ratio": "16:9",
+    "generation_aspect_ratio": "16:9",
+    "frame_rate": "24fps"
+  },
+  "camera_package": {
+    "body": "Super 8 film camera (Kodak Ektachrome reversal stock)",
+    "lens_set": "Vintage wide prime, around 24mm",
+    "aperture_style": "Natural depth of field, slightly soft focus",
+    "filtration": "Heavy diffusion filter for a 1980s music video glow on highlights and skin"
+  },
+  "recommended_rigs": [
+    "handheld",
+    "gimbal",
+    "steadicam",
+    "tracking_vehicle"
+  ],
+  "lighting_and_color": {
+    "setup": "Bright afternoon sun from camera left as a three-quarter key on the performers' faces, white pool deck and walls bouncing fill, sparkling pool reflections",
+    "color_words": "turquoise and aqua water, sun-bleached white and pastel architecture, hot pink and silver accents, rich saturated slide-film color, deep blues, warm skin",
+    "palette_hex": [
+      "#2EC4C9",
+      "#A8E6E2",
+      "#FAF7F2",
+      "#F7C6D9",
+      "#FF4F9A",
+      "#C0C6CC"
+    ]
+  },
+  "practical_sfx": [
+    "turquoise pool water throwing dancing light reflections onto skin",
+    "sun sparkling on the rippling pool surface",
+    "palm shadows moving across the pool deck"
+  ],
+  "max_sfx_per_shot": 2,
+  "live_action_matching": {
+    "skin_texture": "Light natural makeup with warm skin; at Super 8 resolution skin reads smooth and soft, so describe glow and warmth instead of pores",
+    "set_and_props": "A real modernist hotel with an outdoor swimming pool: white balconies, palm trees, teal-and-white and pink-and-white striped loungers, pink umbrellas, pastel tiles, a diving board",
+    "optical_authenticity": "Super 8 Kodak Ektachrome film: clearly visible organic grain across the whole image, rich saturated slide-film color, slightly soft focus, a 1980s heavy diffusion-filter glow on the brightest areas"
+  },
+  "literalize": {
+    "VHS": "Super 8 film",
+    "glitch": "",
+    "retro filter": "Super 8 film grain",
+    "digital": "film",
+    "vintage effect": "Super 8 film color and grain"
+  },
+  "avoid_in_prompt": [
+    "halation",
+    "film burn",
+    "light leak",
+    "film frame",
+    "frame border",
+    "sprocket",
+    "letterbox",
+    "black bars",
+    "VHS overlay",
+    "glitch effect",
+    "timestamp",
+    "CGI",
+    "render",
+    "digital filter",
+    "pixelated",
+    "silhouette",
+    "backlit faces"
+  ],
+  "strict_negatives": [
+    "subtitles, on-screen text, timestamp text, watermark",
+    "plastic or waxy CG skin, studio-retouched face",
+    "illustration, animation look",
+    "extra people, duplicated members, morphing faces or hands",
+    "visible camera equipment, crew or tools"
+  ],
+  "editing_rhythm": "EDIT ONLY (not a generation instruction): bouncy 1.5-2.5s cuts, candid jump cuts on snare and kick",
+  "generation_rhythm": {
+    "shots_per_24s": "9-12",
+    "min_shot_sec": 1
+  },
+  "insert_ideas": [
+    "tinted rimless sunglasses sliding down a nose, eyes to the lens",
+    "a silver flip phone snapping shut",
+    "butterfly clips in a member's hair catching the sun",
+    "a hand trailing through the turquoise pool water",
+    "white platform sandals stepping down from a striped lounger",
+    "a member laughing as a bubble-gum bubble pops"
+  ],
+  "killing_part_treatment": {
+    "rig": "handheld",
+    "description": "A handheld snap zoom into the performer's face on the snare, followed by a quick jump cut to the full formation",
+    "speed_ramp": false
+  },
+  "beat_drop_treatment": "A whip pan that lands on the beat as sunlight sparkles across the pool surface",
+  "look_lock": "16:9 Super 8 film image from a Y2K-era K-pop music video, shot through a heavy diffusion filter like a 1980s music video: the brightest highlights, white walls and pool reflections bloom into soft white glows with a gentle milky haze over the whole picture. Super 8 Kodak Ektachrome color: clearly visible organic grain across the whole image, rich saturated slide-film color with deep blues and warm skin, slightly soft focus. Bright afternoon sun as a three-quarter key on the performers' faces, every face readable. The scene fills the whole picture edge to edge.",
+  "default_set": "a sunlit modernist hotel outdoor swimming pool with palm trees and striped loungers",
+  "image_generation": {
+    "recommended_model": "nano_banana_3",
+    "notes": {
+      "nano_banana_3": "Recommended. Put the diffusion-glow sentence first; use thinking_level high and 2K; spell out the choreography pose and 'natural dance anatomy'. Best for keeping members and poses consistent across images.",
+      "soul_cinematic": "Carries film texture natively; keep grain words short. Less precise on poses and member count, so check that all members are present.",
+      "gpt_image_2_6": "Selectable but not used for the examples. Keep the camera at hip height or higher with short hemlines; low angles are refused by its safety filter."
+    },
+    "example_prompt": "A 1980s-style music video image shot through a heavy diffusion filter: the white walls, the sparkling pool reflections and the brightest parts of skin bloom into soft, wide white glows, and a gentle milky haze softens the whole picture with a dreamy sheen.\n\nWide three-quarter shot on a 24mm lens from hip height at the corner of a sunlit hotel outdoor swimming pool in the afternoon: four Korean women in their early twenties with fair skin and slender, long-limbed model figures stand in a diagonal line along the pool's edge, receding from the left foreground to the right, all hitting the same choreography pose, right arm raised overhead with the elbow bent and the hand open beside the head, left arm bent across the chest with the hand open, weight on one leg, one knee bent, hip pushed out, all four looking into the lens with playful confidence. Natural dance anatomy, elbows and knees bending naturally. Two wear denim bustier crop tops with denim pleated mini skirts and silver chain belts, one a silver metallic crop top with a silver pleated mini skirt, one a sheer iridescent shirt over a pale blue top with a denim mini skirt; white platform sandals, rimless sunglasses with pink and blue lenses, butterfly clips, long dark hair. Behind them a white modernist hotel with balconies, palm trees, teal-and-white and pink-and-white striped loungers and a pink umbrella; turquoise pool water fills the lower right. Bright sun from camera left as a three-quarter key on their faces, the white pool deck bouncing fill. Palette of 60% turquoise and aqua, 30% sun-bleached white and pastel, 10% hot pink and silver. Super 8 Kodak Ektachrome film: clearly visible organic grain across the whole image, rich saturated slide-film color with deep blues and warm skin, slightly soft focus. The scene fills the whole wide picture edge to edge. A Super 8 film image from a Y2K-era K-pop music video, rule of thirds."
+  }
+}
