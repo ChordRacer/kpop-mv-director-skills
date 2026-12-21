@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- README / README.ko: "More work by AK" row under the demo clips, with two of AK's other AI music video pieces (`assets/more-work/chrome-shot.gif`, `assets/more-work/girl-crush.gif`), labelled as made outside this project's prompts.
+
+### Fixed
+- README / README.ko: the anti-CG bullet still said every effect names a physical source (rain bars, grinders, smoke machines); it now matches the builder rule of never naming the machine.
+
 ## [0.2.0] - 2026-12-18
 
 ### Breaking

@@ -16,13 +16,19 @@ AI 영상을 위한 촬영감독(DP)의 두뇌입니다. 곡, 멤버, 콘셉트,
 
 <sub>프리셋마다 4초짜리 Seedance 2.5 데모 영상입니다. 각 영상은 프리셋의 룩 테스트 이미지에서 시작합니다(오리지널 캐릭터). 이미지와 프롬프트는 [examples/look-tests](examples/look-tests/README.md), 영상 프롬프트와 테스트에서 배운 점은 [examples/demo-clips](examples/demo-clips/README.md)에 있습니다.</sub>
 
+| AK의 다른 작업: Chrome Shot | AK의 다른 작업: Girl Crush |
+|---|---|
+| ![Chrome Shot](assets/more-work/chrome-shot.gif) | ![Girl Crush](assets/more-work/girl-crush.gif) |
+
+<sub>이 프로젝트의 프롬프트와 별개로 만든 AK의 다른 AI 뮤직비디오 작업입니다. 전체 영상은 인스타그램 [@allkillmusic](https://www.instagram.com/allkillmusic)에서 볼 수 있습니다.</sub>
+
 ---
 
 ## 무엇이 다른가요
 
 - **엔진이 실제로 알아듣는 레퍼런스 연결:** `@member_1` 같은 이름을 Seedance의 업로드 순서 번호(`Image 1`, `Video 2`, `Audio 1`)와 연결 문장으로 바꿉니다.
 - **곡 시간 → 블록 시간 자동 변환:** 가사 타임스탬프는 곡 기준으로 쓰고, 프롬프트에는 BPM 마디에 맞춘 블록 기준 샷 시간이 들어갑니다.
-- **안티-CG 문장 규칙:** 프리셋마다 `literalize` 사전이 "chrome", "ethereal", "cyber" 같은 추상어를 실제로 만들고 조명할 수 있는 표현으로 바꿉니다. 모든 효과에는 물리적인 출처(비 바, 그라인더, 연기 머신)를 붙입니다.
+- **안티-CG 문장 규칙:** 프리셋마다 `literalize` 사전이 "chrome", "ethereal", "cyber" 같은 추상어를 실제로 만들고 조명할 수 있는 표현으로 바꿉니다. 효과는 실제 특수효과처럼 쓰되 장비 이름은 쓰지 않습니다. 장비 이름을 쓰면 엔진이 그 장비를 화면에 그려 넣기 때문입니다.
 - **실제 K-POP MV 같은 컷 구성:** 비트에 맞춘 하드컷, 퍼포먼스 컷 사이의 인서트(상징적인 소품, 짧은 상황, 다른 멤버 클로즈업). 원테이크는 요청할 때만 씁니다.
 - **K-POP 연출 로직:** 킬링 파트, 태그로 지정한 구간의 클로즈업에서만 하는 립싱크(와이드 컷은 립싱크하지 않음), 대형, 랩, 백업 댄서가 있는 솔로, 밴드, 대인원 그룹의 포커스 멤버까지 다룹니다.
 - **검증 도구:** `tools/validate.py`가 생성 전에 잘못된 레퍼런스, 요청당 한도 초과, 시간 공백, 알 수 없는 태그를 잡아냅니다.
@@ -76,6 +82,7 @@ tools/validate.py                  생성 전 검증 도구
 examples/look-tests/               프리셋별 이미지 1장과 정확한 프롬프트
 examples/demo-clips/               프리셋별 4초 데모 영상과 정확한 프롬프트
 examples/                          완성된 Seedance 블록 예시 (BLK_03)
+assets/more-work/                  제작자의 다른 작업 (이 페이지 상단에 표시)
 refs/                              내 레퍼런스 파일 (git에 올라가지 않음)
 ```
 

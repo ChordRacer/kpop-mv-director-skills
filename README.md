@@ -16,6 +16,12 @@ Created by **AK** ([@allkillmusic](https://www.instagram.com/allkillmusic)) · M
 
 <sub>4-second Seedance 2.5 demo clips, one per preset, each starting from the preset's look-test still (original characters). Stills and prompts: [examples/look-tests](examples/look-tests/README.md) · Clip prompts and lessons: [examples/demo-clips](examples/demo-clips/README.md).</sub>
 
+| More work by AK: Chrome Shot | More work by AK: Girl Crush |
+|---|---|
+| ![Chrome Shot](assets/more-work/chrome-shot.gif) | ![Girl Crush](assets/more-work/girl-crush.gif) |
+
+<sub>Other AI music video work by AK, made outside this project's prompts. Full versions on Instagram: [@allkillmusic](https://www.instagram.com/allkillmusic).</sub>
+
 ---
 
 ## Why this exists
@@ -24,7 +30,7 @@ Most AI video prompts look AI-generated: plastic skin, game-cinematic lighting, 
 
 - **Reference binding that the engine actually understands.** You name references (`@member_1`, `@set_flooded_hangar`); the builder turns them into Seedance's upload-order numbering (`Image 1`, `Video 2`, `Audio 1`) with explicit binding sentences.
 - **Song-time to block-time conversion.** Lyric timestamps are written in song time; prompts get contiguous block-relative shots, snapped to the bar grid from your BPM.
-- **Anti-CG language rules.** Per-preset `literalize` maps turn abstract words ("chrome", "ethereal", "cyber") into things a crew can build and light. Every effect gets a physical source. Banned words never reach the prompt.
+- **Anti-CG language rules.** Per-preset `literalize` maps turn abstract words ("chrome", "ethereal", "cyber") into things a crew can build and light. Effects are written as real practical effects without naming the machine, which engines would draw into the shot. Banned words never reach the prompt.
 - **Cut like a real K-pop MV.** Hard cuts on the beat, inserts between performance shots (symbolic props, small situations, other members' close-ups), no one-takes unless you ask for one.
 - **K-pop performance logic.** Killing parts, lip-sync only where you tag it and only in close-ups (wide shots never lip-sync), formations, rap verses, solo artists with backup dancers, bands, large groups with focus members.
 - **A validator.** `tools/validate.py` catches broken references, per-request limit overruns, timing gaps and unknown tags before you spend credits.
@@ -83,6 +89,7 @@ tools/validate.py                  Pre-flight validator
 examples/look-tests/               One still per preset with its exact prompt
 examples/demo-clips/               4-second demo clip per preset with its exact prompt
 examples/                          Worked Seedance block (BLK_03)
+assets/more-work/                  Other work by the creator (shown at the top of this page)
 refs/                              Your reference media (git-ignored)
 ```
 
